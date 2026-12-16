@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeSignal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo">🛡️ SafeSignal</div>
+    <div class="region">📍 Київська область</div>
+  </div>
+
+  <div class="intro">
+    <p>БЕЗПЕКА ДЛЯ КОЖНОГО</p>
+    <h1>Твоя безпека<br>має значення.</h1>
+    <span>Важливі повідомлення у зручному візуальному форматі.</span>
+  </div>
+
+  <div class="status" id="status">
+    <div class="status-icon" id="statusIcon">✓</div>
+    <div>
+      <small>ПОТОЧНИЙ СТАН</small>
+      <h2 id="statusTitle">Все спокійно</h2>
+      <p id="statusText">Очікування сповіщень</p>
+    </div>
+  </div>
+
+  <h3>Сповіщення</h3>
+
+  <button class="alert air" onclick="showAlert('air')">
+    <span>🚨</span>
+    <div>
+      <b>Повітряна тривога</b>
+      <small>Повідомлення про небезпеку</small>
+    </div>
+    <span>→</span>
+  </button>
+
+  <button class="alert fire" onclick="showAlert('fire')">
+    <span>🔥</span>
+    <div>
+      <b>Пожежна тривога</b>
+      <small>Повідомлення про пожежу</small>
+    </div>
+    <span>→</span>
+  </button>
+
+  <h3>Налаштування</h3>
+
+  <div class="settings">
+    <label>📳 Вібрація <input type="checkbox" id="vibration" checked></label>
+    <label>🔠 Великий текст <input type="checkbox" id="largeText"></label>
+  </div>
+
+  <button class="test" onclick="testVibration()">Перевірити вібрацію</button>
+  <button class="safe" onclick="showSafe()">✓ Відбій тривоги (демо)</button>
+
+  <footer>SafeSignal © 2026 · SocialTech</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <div id="popupIcon">🚨</div>
+    <h1 id="popupTitle">ТРИВОГА!</h1>
+    <p id="popupMessage"></p>
+    <button onclick="closeAlert()">ЗРОЗУМІЛО</button>
+  </div>
+</div>
+  <script src="script.js" defer></script>
+</body>
+</html>
